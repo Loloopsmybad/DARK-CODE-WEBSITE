@@ -29,6 +29,73 @@ body {
     monospace;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes hexdump-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-hexdump-blink {
+  animation: hexdump-blink 1s step-end infinite;
+}
+
+@media (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+.wasp-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99998;
+  mix-blend-mode: difference;
+}
+
+.wasp-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0.7;
+  color: var(--accent);
+  mix-blend-mode: difference;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+.wasp-follower svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (pointer: coarse) {
+  .wasp-follower {
+    display: none;
+  }
+
+  .wasp-trail {
+    display: none;
+  }
+}
+
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -46,6 +113,14 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .page-enter {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hexdump-blink {
     animation: none;
   }
 }

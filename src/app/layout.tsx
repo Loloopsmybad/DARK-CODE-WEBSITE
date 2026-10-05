@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageTransition from "@/components/PageTransition";
+import WaspCursor from "@/components/WaspCursor";
+import SpecimenWidget from "@/components/SpecimenWidget";
+import AsciiBackdrop from "@/components/AsciiBackdrop";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,8 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <div className="flex flex-1 flex-col bg-background">
-          <div className="flex flex-1 flex-col bg-panel">
+        <WaspCursor />
+        <AsciiBackdrop />
+        <div className="flex flex-1 flex-col">
+          <div className="flex flex-1 flex-col">
             <SiteHeader />
             <main className="flex flex-1 flex-col">
               <PageTransition>{children}</PageTransition>
@@ -37,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteFooter />
           </div>
         </div>
+        <SpecimenWidget />
       </body>
     </html>
   );

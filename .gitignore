@@ -16,6 +16,9 @@
 # logs
 *.log
 
+# archives
+*.zip
+
 # next.js
 /.next/
 /out/

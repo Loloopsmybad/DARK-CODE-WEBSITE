@@ -27,15 +27,12 @@ const HEAD_2 = "is all it takes.";
 function initialState(): FxState {
   const s = {} as FxState;
   for (const k of FX_ORDER) s[k] = { on: false, val: FX_DEFAULTS[k] };
-  s.vignette.on = true;
   s.scanlines.on = true;
-  s.crt.on = true;
   s.bloom.on = true;
   s.charbloom.on = true;
   s.filmgrain.on = true;
   s.glitch.on = true;
   s.rgbsplit.on = true;
-  s.blur.on = true;
   s.filmdust.on = true;
   return s;
 }
@@ -107,6 +104,7 @@ function buildSource(
 export default function HeroFx() {
   const [state, setState] = useState<FxState>(initialState);
   const [asciiOn, setAsciiOn] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
   const stateRef = useRef<FxState>(state);
   const asciiRef = useRef(asciiOn);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -287,10 +285,10 @@ export default function HeroFx() {
     setState((s) => ({ ...s, [k]: { ...s[k], val: v } }));
 
   return (
-    <section className="bg-stage">
+    <section>
       <div
         ref={boxRef}
-        className="relative min-h-[62vh] w-full overflow-hidden"
+        className="relative min-h-[88vh] w-full overflow-hidden"
       >
         <canvas
           ref={canvasRef}
@@ -304,11 +302,21 @@ export default function HeroFx() {
 
       <div className="border-t border-line">
         <div className="mx-auto w-full max-w-6xl px-6 py-8 sm:px-10 sm:py-10">
-          <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4 sm:gap-4">
             <p className="font-mono text-sm text-accent">
               root@d4rkc0de:~/post-fx#
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+              <button
+                type="button"
+                aria-pressed={panelOpen}
+                aria-expanded={panelOpen}
+                aria-label="Toggle effects panel"
+                onClick={() => setPanelOpen((v) => !v)}
+                className="border border-line px-3 py-1 font-mono text-xs text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                {panelOpen ? "close" : "tune effects"}
+              </button>
               <button
                 type="button"
                 aria-pressed={asciiOn}
@@ -335,7 +343,8 @@ export default function HeroFx() {
             </div>
           </div>
 
-          <div className="mt-6 grid gap-x-10 gap-y-[18px] sm:grid-cols-2">
+          {panelOpen && (
+            <div className="mt-6 grid gap-x-10 gap-y-[18px] sm:grid-cols-2">
             {FX_ORDER.map((k) => {
               const on = state[k].on;
               const val = state[k].val;
@@ -393,7 +402,8 @@ export default function HeroFx() {
                 </div>
               );
             })}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
