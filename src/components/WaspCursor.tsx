@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useCursor } from "@/components/CursorProvider";
 
 const TRAIL_MAX = 22;
 
 export default function WaspCursor() {
+  const { enabled } = useCursor();
   const ref = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLCanvasElement>(null);
 
@@ -12,11 +14,13 @@ export default function WaspCursor() {
     const el = ref.current;
     const canvas = trailRef.current;
     if (!el || !canvas) return;
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    if (!enabled || window.matchMedia("(pointer: coarse)").matches) {
       el.style.display = "none";
       canvas.style.display = "none";
       return;
     }
+    el.style.display = "";
+    canvas.style.display = "";
     const ctx = canvas.getContext("2d");
 
     let dpr = 1;
@@ -90,13 +94,24 @@ export default function WaspCursor() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       document.removeEventListener("mousemove", onMove);
+      if (ctx) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     };
-  }, []);
+  }, [enabled]);
 
   return (
     <>
-      <canvas ref={trailRef} aria-hidden="true" className="wasp-trail" />
-      <div ref={ref} aria-hidden="true" className="wasp-follower">
+      <canvas
+        ref={trailRef}
+        aria-hidden="true"
+        className="wasp-trail"
+        style={{ display: "none" }}
+      />
+      <div
+        ref={ref}
+        aria-hidden="true"
+        className="wasp-follower"
+        style={{ display: "none" }}
+      >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12,2 L12,4 C9.5,4 8,5.5 8,7.5 C8,9.5 10,11 11,11.5 L11,14 C10.5,15.5 9.5,18 12,22 C14.5,18 13.5,15.5 13,14 L13,11.5 C14,11 16,9.5 16,7.5 C16,5.5 14.5,4 12,4 Z M6,6 L8,8 C6,10 4,9 4,7 C4,5 5,5.5 6,6 Z M18,6 L16,8 C18,10 20,9 20,7 C20,5 19,5.5 18,6 Z" />
           <path d="M11,3 L9,1 M13,3 L15,1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

@@ -14,11 +14,19 @@ export default function AboutSection() {
     <section id="about" className="flex flex-col">
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 sm:py-24">
         <p className="font-mono text-sm text-accent">root@d4rkc0de:~/about# cat readme.txt</p>
-        <h2 className="mt-6 font-mono text-3xl leading-tight text-foreground sm:text-5xl">
-          we are <span className="text-accent">d4rkc0de</span>
-          <br />
-          the cybersecurity club @ iiit-delhi.
-        </h2>
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <span className="font-mono text-xs tracking-widest text-muted">
+            [ 01 ]
+          </span>
+          <h2 className="font-mono text-3xl leading-tight text-foreground sm:text-5xl">
+            we are <span className="text-accent">d4rkc0de</span>
+            <br />
+            the cybersecurity club @ iiit-delhi.
+          </h2>
+          <span className="hidden font-mono text-xs tracking-widest text-muted md:inline">
+            {"// WHO WE ARE / WHAT WE DO"}
+          </span>
+        </div>
         <p className="mt-6 max-w-2xl font-mono text-sm leading-relaxed text-muted">
           we break things, write them up, and ship tools. ctf players, malware
           nerds, webapp gremlins — new blood welcome. hover a figure below to

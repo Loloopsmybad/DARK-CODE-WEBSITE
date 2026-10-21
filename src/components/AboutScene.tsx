@@ -146,9 +146,9 @@ export default function AboutScene() {
   const grabRef = useRef<{ dx: number; dy: number } | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [asciiOn, setAsciiOn] = useState(true);
-  const [cell, setCell] = useState(8);
+  const [cell, setCell] = useState(16);
   const [tint, setTint] = useState(0);
-  const [style, setStyle] = useState<Style>("blue");
+  const [style, setStyle] = useState<Style>("color");
   const [outlines, setOutlines] = useState(false);
   const [only, setOnly] = useState(false);
   const [ready, setReady] = useState(false);

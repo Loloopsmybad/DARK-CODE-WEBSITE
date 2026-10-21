@@ -18,7 +18,7 @@ export default function EventsSection() {
     <section id="events" className="bg-[#e6e6e2] text-[#0a0a0a]">
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 sm:py-24">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <span className="font-mono text-xs tracking-widest">[ 04 ]</span>
+          <span className="font-mono text-xs tracking-widest">[ 02 ]</span>
           <h2 className="font-mono text-3xl font-bold uppercase leading-none tracking-tight sm:text-4xl">
             Past Events
           </h2>

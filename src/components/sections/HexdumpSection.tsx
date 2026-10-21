@@ -345,7 +345,7 @@ export default function HexdumpSection() {
   }
 
   return (
-    <section className="border-t border-line">
+    <section id="hexdump" className="border-t border-line">
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
           <p className="font-mono text-sm text-accent">root@d4rkc0de:~/lab/hexdump#</p>
@@ -367,9 +367,17 @@ export default function HexdumpSection() {
           </div>
         </div>
 
-        <h2 className="mt-8 font-mono text-3xl leading-tight text-foreground sm:text-4xl">
-          the wordmark, dumped.
-        </h2>
+        <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <span className="font-mono text-xs tracking-widest text-muted">
+            [ 07 ]
+          </span>
+          <h2 className="font-mono text-3xl leading-tight text-foreground sm:text-4xl">
+            the wordmark, dumped.
+          </h2>
+          <span className="hidden font-mono text-xs tracking-widest text-muted md:inline">
+            {"// INTERACTIVE BYTE PATCHER"}
+          </span>
+        </div>
         <p className="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-muted">
           hex dump of the club wordmark. hover any byte to inspect it, click to
           patch — the preview redraws from your patched bytes. press r to repair

@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageTransition from "@/components/PageTransition";
 import WaspCursor from "@/components/WaspCursor";
+import CursorProvider from "@/components/CursorProvider";
 import SpecimenWidget from "@/components/SpecimenWidget";
 import AsciiBackdrop from "@/components/AsciiBackdrop";
 import "./globals.css";
@@ -31,18 +32,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <WaspCursor />
-        <AsciiBackdrop />
-        <div className="flex flex-1 flex-col">
+        <CursorProvider>
+          <WaspCursor />
+          <AsciiBackdrop />
           <div className="flex flex-1 flex-col">
-            <SiteHeader />
-            <main className="flex flex-1 flex-col">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <SiteFooter />
+            <div className="flex flex-1 flex-col">
+              <SiteHeader />
+              <main className="flex flex-1 flex-col">
+                <PageTransition>{children}</PageTransition>
+              </main>
+              <SiteFooter />
+            </div>
           </div>
-        </div>
-        <SpecimenWidget />
+          <SpecimenWidget />
+        </CursorProvider>
       </body>
     </html>
   );

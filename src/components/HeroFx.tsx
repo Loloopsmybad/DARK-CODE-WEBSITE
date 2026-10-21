@@ -15,6 +15,7 @@ import {
   type FxKey,
   type FxState,
 } from "@/lib/postfx";
+import { useCursor } from "@/components/CursorProvider";
 
 const RAMP = " .:-=+*#%@";
 const ACCENT = "31,201,93";
@@ -43,8 +44,8 @@ function paintText(c: CanvasRenderingContext2D, w: number, h: number) {
   c.textAlign = "center";
   c.textBaseline = "middle";
 
-  const avail = w * 0.9;
-  const headSize = Math.max(14, Math.min(avail / (HEAD_1.length * 0.602), h * 0.24));
+  const avail = Math.min(w * 0.52, 820);
+  const headSize = Math.max(14, Math.min(avail / (HEAD_1.length * 0.602), h * 0.18));
   const promptSize = Math.max(10, headSize * 0.32);
   const cx = w / 2;
   const cy = h * 0.5;
@@ -105,6 +106,7 @@ export default function HeroFx() {
   const [state, setState] = useState<FxState>(initialState);
   const [asciiOn, setAsciiOn] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
+  const { enabled: cursorOn, setEnabled: setCursorOn } = useCursor();
   const stateRef = useRef<FxState>(state);
   const asciiRef = useRef(asciiOn);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -285,7 +287,7 @@ export default function HeroFx() {
     setState((s) => ({ ...s, [k]: { ...s[k], val: v } }));
 
   return (
-    <section>
+    <section id="home">
       <div
         ref={boxRef}
         className="relative min-h-[88vh] w-full overflow-hidden"
@@ -336,6 +338,26 @@ export default function HeroFx() {
               </button>
               <span className="font-mono text-sm text-foreground opacity-70">
                 ascii
+              </span>
+              <button
+                type="button"
+                aria-pressed={cursorOn}
+                aria-label="Toggle custom cursor"
+                onClick={() => setCursorOn(!cursorOn)}
+                className={`relative h-[19px] w-[38px] shrink-0 border transition-colors ${
+                  cursorOn
+                    ? "border-accent bg-accent"
+                    : "border-line bg-transparent"
+                }`}
+              >
+                <span
+                  className={`absolute top-[3px] block h-[13px] w-[13px] transition-all duration-200 ${
+                    cursorOn ? "left-[22px] bg-black" : "left-[3px] bg-foreground"
+                  }`}
+                />
+              </button>
+              <span className="font-mono text-sm text-foreground opacity-70">
+                cursor
               </span>
               <span className="hidden font-mono text-xs text-muted sm:inline">
                 14 effects · live

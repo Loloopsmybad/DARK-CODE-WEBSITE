@@ -24,12 +24,14 @@ export default function JoinSection() {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p className="font-mono text-xs tracking-widest text-muted">
-              [ join ]
-            </p>
-            <h2 className="mt-3 font-mono text-3xl leading-tight text-foreground sm:text-4xl">
+          <div className="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <span className="font-mono text-xs tracking-widest text-muted">
+              [ 05 ]
+            </span>
+            <h2 className="font-mono text-3xl leading-tight text-foreground sm:text-4xl">
               join us.
             </h2>
+          </div>
             <p className="mt-5 max-w-xl font-mono text-sm leading-relaxed text-muted">
               We look for people who are curious about security, enjoy hard
               problems, and want to join a community that thinks the same way.
