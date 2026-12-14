@@ -32,8 +32,25 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [hash, setHash] = useState("");
+  const [glass, setGlass] = useState(true);
   const isHome = pathname === "/";
   const { theme, toggle } = useSiteTheme();
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      if (localStorage.getItem("d4rk-glass-header") === "off") setGlass(false);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const toggleGlass = () => {
+    const next = !glass;
+    setGlass(next);
+    localStorage.setItem("d4rk-glass-header", next ? "on" : "off");
+  };
+
+  const pill = glass ? GLASS_PILL : "border border-line bg-transparent";
+  const radius = glass ? "rounded-full" : "rounded-sm";
 
   useEffect(() => {
     let last = window.scrollY;
@@ -72,8 +89,10 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-out ${
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ease-out ${
         hidden ? "-translate-y-full" : "translate-y-0"
+      } ${
+        glass ? "" : "border-b border-line bg-background/90 backdrop-blur-sm"
       }`}
     >
       <div
@@ -89,7 +108,7 @@ export default function SiteHeader() {
           d4rkc0de
         </Link>
 
-        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 rounded-full p-1 transition-all duration-300 ease-out md:flex ${GLASS_PILL}`}>
+        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 p-1 transition-all duration-300 ease-out md:flex ${radius} ${pill}`}>
           {NAV_LINKS.map((link) => {
             const hashLink = link.href.startsWith("/#");
             const active = hashLink
@@ -101,7 +120,7 @@ export default function SiteHeader() {
                 key={link.label}
                 href={link.href}
                 onClick={() => hashLink && setHash(link.href.slice(1))}
-                className={`whitespace-nowrap rounded-full px-5 py-1.5 font-mono text-xs transition-colors lg:px-8 lg:text-sm ${
+                className={`whitespace-nowrap ${radius} px-5 py-1.5 font-mono text-xs transition-colors lg:px-8 lg:text-sm ${
                   active
                     ? "bg-accent/20 text-accent"
                     : "text-foreground/85 hover:bg-foreground/10 hover:text-accent"
@@ -116,10 +135,19 @@ export default function SiteHeader() {
         <div className="flex shrink-0 justify-self-end items-center gap-2 sm:gap-3">
           <button
             type="button"
+            aria-pressed={glass}
+            aria-label="Toggle glass header"
+            onClick={toggleGlass}
+            className={`px-2 py-2 font-mono text-[10px] uppercase tracking-widest text-foreground transition-all duration-300 hover:border-accent hover:text-accent sm:px-3 ${radius} ${pill}`}
+          >
+            glass
+          </button>
+          <button
+            type="button"
             aria-pressed={theme === "light"}
             aria-label="Toggle site color mode"
             onClick={toggle}
-            className={`flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:border-accent hover:text-accent ${GLASS_PILL}`}
+            className={`flex h-10 w-10 items-center justify-center text-foreground transition-all duration-300 hover:border-accent hover:text-accent ${radius} ${pill}`}
           >
             {theme === "light" ? (
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-amber-500">
@@ -137,7 +165,7 @@ export default function SiteHeader() {
             aria-expanded={menuOpen}
             aria-label="Toggle section index"
             onClick={() => setMenuOpen((v) => !v)}
-            className={`flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full transition-colors hover:border-accent ${GLASS_PILL}`}
+            className={`flex h-10 w-10 flex-col items-center justify-center gap-1.5 transition-all duration-300 hover:border-accent ${radius} ${pill}`}
           >
             <span
               className={`block h-0.5 w-5 bg-foreground transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`}
@@ -151,7 +179,7 @@ export default function SiteHeader() {
           </button>
           <Link
             href="/contact"
-            className={`hidden items-center gap-2 whitespace-nowrap rounded-full px-5 py-2 font-mono text-xs text-foreground transition-all duration-300 ease-out hover:border-accent hover:bg-accent hover:text-black sm:inline-flex sm:text-sm ${GLASS_PILL}`}
+            className={`hidden items-center gap-2 whitespace-nowrap px-5 py-2 font-mono text-xs text-foreground transition-all duration-300 ease-out hover:border-accent hover:text-black sm:inline-flex sm:text-sm ${radius} ${glass ? GLASS_PILL : "border border-line bg-transparent hover:bg-accent"}`}
           >
             <span>contact us</span>
             <span aria-hidden="true">&rarr;</span>
