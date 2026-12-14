@@ -515,7 +515,7 @@ export default function AboutScene() {
                 aria-label="ASCII style"
                 value={style}
                 onChange={(e) => setStyle(e.target.value as Style)}
-                className="shrink-0 border border-line bg-black px-2 py-1 font-mono text-xs text-foreground transition-colors hover:border-accent"
+                className="shrink-0 border border-line bg-panel px-2 py-1 font-mono text-xs text-foreground transition-colors hover:border-accent"
               >
                 <option value="blue">blue blocks</option>
                 <option value="color">image colours</option>

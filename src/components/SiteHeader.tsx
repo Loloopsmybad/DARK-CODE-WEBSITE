@@ -100,7 +100,7 @@ export default function SiteHeader() {
             className="fixed inset-0 z-30"
           />
           <div className="absolute left-0 top-full w-full border-b border-line bg-panel shadow-2xl sm:left-auto sm:right-10 sm:w-80 sm:border-l">
-          <div className="flex items-center justify-between border-b border-line bg-black/60 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted">
+          <div className="flex items-center justify-between border-b border-line bg-panel/60 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted">
             <span>{"// SYSTEM SECTIONS"}</span>
             <span className="text-accent">[INDEX LOCKED]</span>
           </div>
@@ -115,7 +115,7 @@ export default function SiteHeader() {
               <span>{section.label}</span>
             </Link>
           ))}
-          <div className="bg-black/40 p-4">
+          <div className="bg-panel/40 p-4">
             <Link
               href="/#join"
               onClick={() => setMenuOpen(false)}

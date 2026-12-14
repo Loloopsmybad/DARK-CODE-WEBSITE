@@ -139,7 +139,7 @@ export default function SwarmSection() {
         {OPERATIVES.map((op, i) => (
           <div
             key={op.node}
-            className={`group flex flex-col border-b border-line bg-black/40 sm:border-r ${
+            className={`group flex flex-col border-b border-line bg-panel/60 sm:border-r ${
               (i + 1) % 4 === 0 ? "xl:border-r-0" : ""
             }`}
           >

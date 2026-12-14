@@ -202,7 +202,7 @@ export default function SpecimenArt({ compact = false }: { compact?: boolean }) 
             compact ? "grid-cols-1" : "lg:grid-cols-[1fr_240px]"
           }`}
         >
-          <div className="flex min-h-[260px] items-center justify-center overflow-hidden border border-line bg-black sm:min-h-[320px]">
+          <div className="flex min-h-[260px] items-center justify-center overflow-hidden border border-line bg-panel sm:min-h-[320px]">
             <pre
               ref={preRef}
               aria-label={`ASCII rendering of ${spec.name}`}

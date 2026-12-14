@@ -70,7 +70,7 @@ export default function ContactSection() {
       </div>
 
       <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center border-b border-line bg-black/60 p-8 sm:p-12 lg:border-b-0 lg:border-r lg:p-16">
+        <div className="flex flex-col justify-center border-b border-line bg-panel/60 p-8 sm:p-12 lg:border-b-0 lg:border-r lg:p-16">
           <form onSubmit={onSubmit} className="flex w-full flex-col gap-8 font-mono">
             <label className="group block">
               <span className="mb-3 block text-xs font-bold uppercase text-muted transition-colors group-focus-within:text-foreground">
@@ -128,7 +128,7 @@ export default function ContactSection() {
           </form>
 
           {sent && (
-            <div className="mt-6 space-y-1.5 border border-line bg-black p-4 font-mono text-xs">
+            <div className="mt-6 space-y-1.5 border border-line bg-panel p-4 font-mono text-xs">
               <div className="font-bold text-accent">
                 {"> TRANSMISSION_BUFFER_SENT: 200 OK"}
               </div>

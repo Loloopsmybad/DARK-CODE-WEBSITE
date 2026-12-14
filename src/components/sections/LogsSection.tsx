@@ -111,7 +111,7 @@ export default function LogsSection() {
           </div>
         </div>
 
-        <div className="flex min-h-[400px] flex-col bg-black/60 lg:col-span-7 xl:col-span-8">
+        <div className="flex min-h-[400px] flex-col bg-panel/90 lg:col-span-7 xl:col-span-8">
           <div className="flex shrink-0 items-center justify-between border-b border-line bg-panel px-4 py-3">
             <span className="font-mono text-[10px] font-bold text-foreground">
               {"> cat " + log.id}
