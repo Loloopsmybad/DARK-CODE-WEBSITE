@@ -321,8 +321,7 @@ function pfxHalftone(ctx: Ctx, w: number, h: number, size: number) {
   const d = ctx.getImageData(0, 0, w, h);
   const data = d.data;
   _resize(s.htOff, w, h);
-  s.htCtx.fillStyle = "#000";
-  s.htCtx.fillRect(0, 0, w, h);
+  s.htCtx.clearRect(0, 0, w, h);
   for (let y = 0; y < h; y += size) {
     for (let x = 0; x < w; x += size) {
       let r = 0,

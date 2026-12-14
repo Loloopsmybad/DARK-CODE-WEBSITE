@@ -52,9 +52,14 @@ function paintText(
   w: number,
   h: number,
   light: boolean,
+  fillBackground = true,
 ) {
-  c.fillStyle = light ? "#e6e6e2" : "#000";
-  c.fillRect(0, 0, w, h);
+  if (fillBackground) {
+    c.fillStyle = light ? "#e6e6e2" : "#000";
+    c.fillRect(0, 0, w, h);
+  } else {
+    c.clearRect(0, 0, w, h);
+  }
   c.textAlign = "center";
   c.textBaseline = "middle";
 
@@ -147,12 +152,15 @@ export default function HeroFx() {
     const maybeCtx = maybeCanvas.getContext("2d");
     const ascii = document.createElement("canvas");
     const maybeActx = ascii.getContext("2d");
-    if (!maybeCtx || !maybeActx) return;
+    const mask = document.createElement("canvas");
+    const maybeMaskCtx = mask.getContext("2d");
+    if (!maybeCtx || !maybeActx || !maybeMaskCtx) return;
 
     const canvas: HTMLCanvasElement = maybeCanvas;
     const box: HTMLDivElement = maybeBox;
     const ctx: CanvasRenderingContext2D = maybeCtx;
     const actx: CanvasRenderingContext2D = maybeActx;
+    const maskCtx: CanvasRenderingContext2D = maybeMaskCtx;
 
     let src: Float32Array | null = null;
     let boxW = box.clientWidth;
@@ -208,14 +216,13 @@ export default function HeroFx() {
       if (asciiRef.current) {
         drawAscii(t);
       } else {
-        paintText(actx, cw, ch, light);
+        paintText(actx, cw, ch, light, false);
       }
     }
 
     function drawAscii(t: number) {
       if (!src) return;
-      actx.fillStyle = light ? "#e6e6e2" : "#000";
-      actx.fillRect(0, 0, cw, ch);
+      actx.clearRect(0, 0, cw, ch);
       actx.font = `${cellH}px monospace`;
       actx.textAlign = "left";
       actx.textBaseline = "top";
@@ -267,6 +274,20 @@ export default function HeroFx() {
       ctx.drawImage(ascii, 0, 0, cw, ch);
       const fxStart = performance.now();
       applyPost(ctx, cw, ch, st, cw / PFX_TUNED_W);
+
+      // clip all effects to the text silhouette so the canvas stays transparent
+      if (mask.width !== cw || mask.height !== ch) {
+        mask.width = cw;
+        mask.height = ch;
+      }
+      maskCtx.clearRect(0, 0, cw, ch);
+      maskCtx.filter = "blur(4px)";
+      maskCtx.drawImage(ascii, 0, 0, cw, ch);
+      maskCtx.filter = "none";
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.drawImage(mask, 0, 0);
+      ctx.restore();
 
       if (heavy) {
         fxMs = fxMs * 0.85 + (performance.now() - fxStart) * 0.15;
