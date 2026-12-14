@@ -31,38 +31,39 @@ export default function SiteHeader() {
   const { theme, toggle } = useSiteTheme();
 
   return (
-    <header className="relative z-40 border-b border-line bg-background/85 backdrop-blur-sm">
+    <header className="relative z-40">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background/80 to-transparent" />
       <div
-        className={`mx-auto flex w-full items-center justify-between gap-4 px-6 py-3 transition-[max-width] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] will-change-[max-width] sm:gap-6 sm:px-10 ${
+        className={`relative mx-auto flex w-full items-center justify-between gap-4 px-6 py-4 sm:gap-6 sm:px-10 ${
           isHome ? "max-w-[100vw]" : "max-w-5xl"
         }`}
       >
         <Link
           href="/"
-          className="font-mono text-base tracking-tight text-accent transition-opacity hover:opacity-80 sm:text-lg"
+          className="shrink-0 font-mono text-base tracking-tight text-accent transition-opacity hover:opacity-80 sm:text-lg"
         >
           d4rkc0de
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex lg:gap-10">
+        <nav className="hidden items-center gap-1 rounded-full border border-line bg-background/30 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className="font-mono text-sm text-foreground/85 transition-colors hover:text-accent sm:text-base"
+              className="rounded-full px-4 py-2 font-mono text-xs text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-accent lg:px-5 lg:text-sm"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             aria-pressed={theme === "light"}
             aria-label="Toggle site color mode"
             onClick={toggle}
-            className="border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent sm:px-3 sm:text-xs"
+            className="rounded-full border border-line bg-background/30 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-foreground backdrop-blur-xl transition-colors hover:border-accent hover:text-accent sm:px-4 sm:text-xs"
           >
             mode: {theme}
           </button>
@@ -71,7 +72,7 @@ export default function SiteHeader() {
             aria-expanded={menuOpen}
             aria-label="Toggle section index"
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 border border-line transition-colors hover:border-accent"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-line bg-background/30 backdrop-blur-xl transition-colors hover:border-accent"
           >
             <span
               className={`block h-0.5 w-5 bg-foreground transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`}
@@ -84,10 +85,11 @@ export default function SiteHeader() {
             />
           </button>
           <Link
-            href="/#join"
-            className="rounded-sm bg-accent px-4 py-1.5 font-mono text-sm text-black transition-opacity hover:opacity-85 sm:px-6 sm:py-2 sm:text-base"
+            href="/contact"
+            className="hidden items-center gap-2 rounded-full border border-line bg-foreground/10 px-5 py-2 font-mono text-xs text-foreground backdrop-blur-xl transition-colors hover:border-accent hover:bg-accent hover:text-black sm:inline-flex sm:text-sm"
           >
-            join
+            <span>contact us</span>
+            <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
       </div>

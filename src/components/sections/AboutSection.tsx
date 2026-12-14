@@ -56,12 +56,8 @@ export default function AboutSection() {
             </div>
           ))}
         </div>
-      </div>
 
-      <AboutScene />
-
-      <div className="mx-auto w-full max-w-6xl px-6 pb-16 sm:px-10 sm:pb-20">
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="mt-8 grid gap-8 sm:grid-cols-3">
           <div className="border border-line bg-panel p-5">
             <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
               01 / learn
@@ -88,6 +84,8 @@ export default function AboutSection() {
           </div>
         </div>
       </div>
+
+      <AboutScene />
     </section>
   );
 }
