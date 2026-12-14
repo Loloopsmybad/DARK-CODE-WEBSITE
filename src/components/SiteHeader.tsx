@@ -31,6 +31,7 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [hash, setHash] = useState("");
   const isHome = pathname === "/";
   const { theme, toggle } = useSiteTheme();
 
@@ -59,8 +60,14 @@ export default function SiteHeader() {
     const raf = requestAnimationFrame(() => {
       setHidden(false);
       setMenuOpen(false);
+      setHash(window.location.hash);
     });
-    return () => cancelAnimationFrame(raf);
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", onHashChange);
+    };
   }, [pathname]);
 
   return (
@@ -70,27 +77,30 @@ export default function SiteHeader() {
       }`}
     >
       <div
-        className={`relative mx-auto flex w-full items-center justify-between gap-4 px-6 py-4 sm:gap-6 sm:px-10 ${
+        className={`relative mx-auto grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-4 sm:gap-6 sm:px-10 ${
           isHome ? "max-w-[100vw]" : "max-w-5xl"
         }`}
       >
         <Link
           href="/"
-          className="shrink-0 font-mono text-base tracking-tight text-accent transition-opacity hover:opacity-80 sm:text-lg"
+          onClick={() => setHash("")}
+          className="justify-self-start shrink-0 font-mono text-base tracking-tight text-accent transition-opacity hover:opacity-80 sm:text-lg"
         >
           d4rkc0de
         </Link>
 
-        <nav className={`hidden shrink-0 items-center gap-1 rounded-full p-1.5 md:flex ${GLASS_PILL}`}>
+        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 rounded-full p-1.5 md:flex ${GLASS_PILL}`}>
           {NAV_LINKS.map((link) => {
-            const active = link.href.startsWith("/#")
-              ? isHome
+            const hashLink = link.href.startsWith("/#");
+            const active = hashLink
+              ? isHome && hash === link.href.slice(1)
               : pathname === link.href ||
                 (link.href === "/blog" && pathname.startsWith("/blog/"));
             return (
               <Link
                 key={link.label}
                 href={link.href}
+                onClick={() => hashLink && setHash(link.href.slice(1))}
                 className={`whitespace-nowrap rounded-full px-3 py-2 font-mono text-xs transition-colors lg:px-4 lg:text-sm ${
                   active
                     ? "bg-accent/20 text-accent"
@@ -103,15 +113,24 @@ export default function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 justify-self-end items-center gap-2 sm:gap-3">
           <button
             type="button"
             aria-pressed={theme === "light"}
             aria-label="Toggle site color mode"
             onClick={toggle}
-            className={`rounded-full px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent sm:px-4 sm:text-xs ${GLASS_PILL}`}
+            className={`flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:border-accent hover:text-accent ${GLASS_PILL}`}
           >
-            mode: {theme}
+            {theme === "light" ? (
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-amber-500">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-100">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
           </button>
           <button
             type="button"
