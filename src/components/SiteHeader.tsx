@@ -49,8 +49,10 @@ export default function SiteHeader() {
     localStorage.setItem("d4rk-glass-header", next ? "on" : "off");
   };
 
-  const pill = glass ? GLASS_PILL : "border border-line bg-transparent";
-  const radius = glass ? "rounded-full" : "rounded-sm";
+  const pill = glass
+    ? GLASS_PILL
+    : "border-0 bg-transparent shadow-none backdrop-blur-none";
+  const radius = glass ? "rounded-full" : "rounded-none";
 
   useEffect(() => {
     let last = window.scrollY;
@@ -108,7 +110,7 @@ export default function SiteHeader() {
           d4rkc0de
         </Link>
 
-        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 p-1 transition-all duration-300 ease-out md:flex ${radius} ${pill}`}>
+        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 transition-all duration-300 ease-out md:flex ${glass ? "p-1" : "p-0"} ${radius} ${pill}`}>
           {NAV_LINKS.map((link) => {
             const hashLink = link.href.startsWith("/#");
             const active = hashLink
@@ -122,8 +124,12 @@ export default function SiteHeader() {
                 onClick={() => hashLink && setHash(link.href.slice(1))}
                 className={`whitespace-nowrap ${radius} px-5 py-1.5 font-mono text-xs transition-colors lg:px-8 lg:text-sm ${
                   active
-                    ? "bg-accent/20 text-accent"
-                    : "text-foreground/85 hover:bg-foreground/10 hover:text-accent"
+                    ? glass
+                      ? "bg-accent/20 text-accent"
+                      : "text-accent underline underline-offset-4"
+                    : `text-foreground/85 hover:text-accent ${
+                        glass ? "hover:bg-foreground/10" : ""
+                      }`
                 }`}
               >
                 {link.label}
@@ -179,7 +185,7 @@ export default function SiteHeader() {
           </button>
           <Link
             href="/contact"
-            className={`hidden items-center gap-2 whitespace-nowrap px-5 py-2 font-mono text-xs text-foreground transition-all duration-300 ease-out hover:border-accent hover:text-black sm:inline-flex sm:text-sm ${radius} ${glass ? GLASS_PILL : "border border-line bg-transparent hover:bg-accent"}`}
+            className={`hidden items-center gap-2 whitespace-nowrap px-5 py-2 font-mono text-xs text-foreground transition-all duration-300 ease-out hover:text-black sm:inline-flex sm:text-sm ${radius} ${glass ? GLASS_PILL : "border-0 bg-transparent hover:bg-accent"}`}
           >
             <span>contact us</span>
             <span aria-hidden="true">&rarr;</span>
@@ -194,29 +200,45 @@ export default function SiteHeader() {
             onClick={() => setMenuOpen(false)}
             className="fixed inset-0 z-30"
           />
-          <div className="absolute left-4 right-4 top-full overflow-hidden rounded-2xl border border-line bg-background/50 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:left-auto sm:right-10 sm:w-80">
-            <div className="flex items-center justify-between rounded-xl bg-foreground/5 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted">
+          <div
+            className={
+              glass
+                ? "absolute left-4 right-4 top-full overflow-hidden rounded-2xl border border-line bg-background/50 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:left-auto sm:right-10 sm:w-80"
+                : "absolute left-0 top-full w-full border-b border-line bg-panel shadow-2xl sm:left-auto sm:right-10 sm:w-80 sm:border-l"
+            }
+          >
+            <div
+              className={`flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted ${
+                glass ? "rounded-xl bg-foreground/5" : "border-b border-line bg-panel/60"
+              }`}
+            >
               <span>{"// SYSTEM SECTIONS"}</span>
               <span className="text-accent">[INDEX LOCKED]</span>
             </div>
-            <div className="mt-1 space-y-0.5">
+            <div className={glass ? "mt-1 space-y-0.5" : ""}>
               {SECTIONS.map((section) => (
                 <Link
                   key={section.num}
                   href={section.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-4 py-3 font-mono text-sm font-bold uppercase tracking-widest text-foreground transition-colors hover:bg-foreground/10 hover:text-accent"
+                  className={`flex items-center justify-between px-4 py-3 font-mono text-sm font-bold uppercase tracking-widest text-foreground transition-colors ${
+                    glass
+                      ? "rounded-xl hover:bg-foreground/10 hover:text-accent"
+                      : "border-b border-line hover:bg-accent hover:text-black"
+                  }`}
                 >
                   <span className="text-xs text-accent">{section.num}</span>
                   <span>{section.label}</span>
                 </Link>
               ))}
             </div>
-            <div className="mt-1 p-1">
+            <div className={glass ? "mt-1 p-1" : "bg-panel/40 p-4"}>
               <Link
                 href="/#join"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-90"
+                className={`flex items-center justify-center gap-2 bg-accent px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-90 ${
+                  glass ? "rounded-xl" : "rounded-none"
+                }`}
               >
                 <span>JOIN NODE TRANSMISSION</span>
                 <span>&gt;&gt;</span>
