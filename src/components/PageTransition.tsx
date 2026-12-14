@@ -13,7 +13,7 @@ export default function PageTransition({
     <div
       key={pathname}
       className={`page-enter flex flex-1 flex-col ${
-        pathname === "/" ? "" : "pt-20"
+        pathname === "/" ? "" : "pt-24"
       }`}
     >
       {children}

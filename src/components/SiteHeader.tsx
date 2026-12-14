@@ -89,7 +89,7 @@ export default function SiteHeader() {
           d4rkc0de
         </Link>
 
-        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 rounded-full p-1.5 md:flex ${GLASS_PILL}`}>
+        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 rounded-full p-1.5 transition-all duration-300 ease-out md:flex ${GLASS_PILL}`}>
           {NAV_LINKS.map((link) => {
             const hashLink = link.href.startsWith("/#");
             const active = hashLink
@@ -151,7 +151,7 @@ export default function SiteHeader() {
           </button>
           <Link
             href="/contact"
-            className={`hidden items-center gap-2 rounded-full px-5 py-2 font-mono text-xs text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-black sm:inline-flex sm:text-sm ${GLASS_PILL}`}
+            className={`hidden items-center gap-2 whitespace-nowrap rounded-full px-5 py-2 font-mono text-xs text-foreground transition-all duration-300 ease-out hover:border-accent hover:bg-accent hover:text-black sm:inline-flex sm:text-sm ${GLASS_PILL}`}
           >
             <span>contact us</span>
             <span aria-hidden="true">&rarr;</span>
