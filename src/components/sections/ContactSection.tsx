@@ -199,7 +199,7 @@ export default function ContactSection() {
           </div>
 
           <div className="mt-12 flex flex-grow items-end justify-center lg:justify-start">
-            <pre className="w-full select-none whitespace-pre text-center font-mono text-sm font-bold leading-tight text-accent [text-shadow:0_0_4px_rgba(31,201,93,0.4)]">
+            <pre className="w-full select-none whitespace-pre text-left font-mono text-sm font-bold leading-tight text-accent [text-shadow:0_0_4px_rgba(31,201,93,0.4)]">
               {PING_FRAMES[frame]}
             </pre>
           </div>

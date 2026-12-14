@@ -89,7 +89,7 @@ export default function SiteHeader() {
           d4rkc0de
         </Link>
 
-        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 rounded-full p-1.5 transition-all duration-300 ease-out md:flex ${GLASS_PILL}`}>
+        <nav className={`hidden shrink-0 justify-self-center items-center gap-1 rounded-full p-1 transition-all duration-300 ease-out md:flex ${GLASS_PILL}`}>
           {NAV_LINKS.map((link) => {
             const hashLink = link.href.startsWith("/#");
             const active = hashLink
@@ -101,7 +101,7 @@ export default function SiteHeader() {
                 key={link.label}
                 href={link.href}
                 onClick={() => hashLink && setHash(link.href.slice(1))}
-                className={`whitespace-nowrap rounded-full px-3 py-2 font-mono text-xs transition-colors lg:px-4 lg:text-sm ${
+                className={`whitespace-nowrap rounded-full px-5 py-1.5 font-mono text-xs transition-colors lg:px-8 lg:text-sm ${
                   active
                     ? "bg-accent/20 text-accent"
                     : "text-foreground/85 hover:bg-foreground/10 hover:text-accent"
