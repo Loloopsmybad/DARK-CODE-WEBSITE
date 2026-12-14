@@ -34,8 +34,6 @@ export default function AboutSection() {
         </p>
       </div>
 
-      <AboutScene />
-
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
         <div className="border-b border-line pb-4">
           <p className="font-mono text-xs tracking-widest text-muted">
@@ -59,6 +57,8 @@ export default function AboutSection() {
           ))}
         </div>
       </div>
+
+      <AboutScene />
 
       <div className="mx-auto w-full max-w-6xl px-6 pb-16 sm:px-10 sm:pb-20">
         <div className="grid gap-8 sm:grid-cols-3">
