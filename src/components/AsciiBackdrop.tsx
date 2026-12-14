@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useSiteTheme } from "@/components/SiteThemeProvider";
 
 const CELL = 14;
 const FONT = `${CELL}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
@@ -32,6 +33,7 @@ function buildLayer(
   minAlpha: number,
   alphaRange: number,
   seed: number,
+  ink: string,
 ): HTMLCanvasElement {
   const layer = document.createElement("canvas");
   layer.width = width;
@@ -49,7 +51,7 @@ function buildLayer(
       if (gate < density) continue;
       const glyph = RAMP[Math.floor(hash(column * 2.3 + seed, row + seed) * RAMP.length)];
       const alpha = minAlpha + hash(column + row * 3.1, seed) * alphaRange;
-      context.fillStyle = `rgba(235,235,235,${alpha.toFixed(3)})`;
+      context.fillStyle = `rgba(${ink},${alpha.toFixed(3)})`;
       context.fillText(glyph, column * CELL, row * CELL);
     }
   }
@@ -58,6 +60,8 @@ function buildLayer(
 
 export default function AsciiBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { theme } = useSiteTheme();
+  const light = theme === "light";
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -86,8 +90,9 @@ export default function AsciiBackdrop() {
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       layerHeight = height * 2;
-      layerA = buildLayer(width, layerHeight, 0.4, 0.02, 0.04, 3.7);
-      layerB = buildLayer(width, layerHeight, 0.74, 0.038, 0.05, 9.1);
+      const ink = light ? "23,23,23" : "235,235,235";
+      layerA = buildLayer(width, layerHeight, 0.4, 0.06, 0.08, 3.7, ink);
+      layerB = buildLayer(width, layerHeight, 0.74, 0.09, 0.11, 9.1, ink);
     };
 
     const drawLayer = (layer: HTMLCanvasElement, offset: number) => {
@@ -102,6 +107,7 @@ export default function AsciiBackdrop() {
       const reduced = reduceQuery.matches;
       const seconds = reduced ? 0 : now / 1000;
       const scrollY = window.scrollY;
+      const accent = light ? "15,157,69" : ACCENT;
       context.clearRect(0, 0, width, height);
 
       drawLayer(layerA, mod(scrollY * 0.05 + seconds * 4, layerHeight));
@@ -116,9 +122,9 @@ export default function AsciiBackdrop() {
         const boxX = box.x * width;
         const boxY = mod(box.y * height - scrollY * 0.06 + seconds * 2, height + boxHeight) - boxHeight;
 
-        context.fillStyle = `rgba(${ACCENT},0.05)`;
+        context.fillStyle = `rgba(${accent},0.05)`;
         context.fillRect(boxX, boxY, boxWidth, boxHeight);
-        context.strokeStyle = `rgba(${ACCENT},0.22)`;
+        context.strokeStyle = `rgba(${accent},0.22)`;
         context.lineWidth = 1;
         context.strokeRect(boxX + 0.5, boxY + 0.5, boxWidth - 1, boxHeight - 1);
 
@@ -129,7 +135,7 @@ export default function AsciiBackdrop() {
             const gate = hash(column + box.seed, row * 1.3 + box.seed + flickerStep);
             if (gate < 0.4) continue;
             const glyph = RAMP[Math.floor(gate * RAMP.length)];
-            context.fillStyle = `rgba(${ACCENT},${(0.3 + gate * 0.45).toFixed(3)})`;
+            context.fillStyle = `rgba(${accent},${(0.3 + gate * 0.45).toFixed(3)})`;
             context.fillText(glyph, boxX + column * CELL, boxY + row * CELL);
           }
         }
@@ -158,7 +164,7 @@ export default function AsciiBackdrop() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", build);
     };
-  }, []);
+  }, [light]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">

@@ -3,30 +3,32 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSiteTheme } from "@/components/SiteThemeProvider";
 
 const NAV_LINKS = [
   { label: "ABOUT", href: "/#about" },
   { label: "PAST EVENTS", href: "/#events" },
+  { label: "TEAM", href: "/team" },
   { label: "BLOGS", href: "/blog" },
-  { label: "CONTACT", href: "/#contact" },
+  { label: "CONTACT", href: "/contact" },
 ];
 
 const SECTIONS = [
   { num: "00", label: "HOME HUB", href: "/#home" },
-  { num: "01", label: "ABOUT PROTOCOL", href: "/#about" },
-  { num: "02", label: "PAST EVENTS", href: "/#events" },
-  { num: "03", label: "THE SWARM (MEMBERS)", href: "/#swarm" },
-  { num: "04", label: "RESEARCH LOGS", href: "/#logs" },
-  { num: "05", label: "JOIN NODE", href: "/#join" },
-  { num: "06", label: "ESTABLISH CONNECTION", href: "/#contact" },
-  { num: "07", label: "HEXDUMP LAB", href: "/#hexdump" },
-  { num: "*", label: "BLOGS", href: "/blog" },
+  { num: "01", label: "PAST EVENTS", href: "/#events" },
+  { num: "02", label: "RESEARCH LOGS", href: "/#logs" },
+  { num: "03", label: "JOIN NODE", href: "/#join" },
+  { num: "04", label: "ABOUT PROTOCOL", href: "/#about" },
+  { num: "*", label: "THE SWARM (MEMBERS)", href: "/team" },
+  { num: "+", label: "BLOGS", href: "/blog" },
+  { num: "@", label: "ESTABLISH CONNECTION", href: "/contact" },
 ];
 
 export default function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const isHome = pathname === "/";
+  const { theme, toggle } = useSiteTheme();
 
   return (
     <header className="relative z-40 border-b border-line bg-background/85 backdrop-blur-sm">
@@ -55,6 +57,15 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <button
+            type="button"
+            aria-pressed={theme === "light"}
+            aria-label="Toggle site color mode"
+            onClick={toggle}
+            className="border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent sm:px-3 sm:text-xs"
+          >
+            mode: {theme}
+          </button>
           <button
             type="button"
             aria-expanded={menuOpen}

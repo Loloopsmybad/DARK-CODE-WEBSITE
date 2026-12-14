@@ -1,26 +1,20 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { useSiteTheme } from "@/components/SiteThemeProvider";
 
 export default function BlogShell({ children }: { children: ReactNode }) {
-  const [light, setLight] = useState(false);
+  const { theme, toggle } = useSiteTheme();
   const [backdrop, setBackdrop] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
       setMounted(true);
-      if (localStorage.getItem("d4rk-blog-theme") === "light") setLight(true);
       if (localStorage.getItem("d4rk-blog-backdrop") === "on") setBackdrop(true);
     });
     return () => cancelAnimationFrame(raf);
   }, []);
-
-  const toggle = () => {
-    const next = !light;
-    setLight(next);
-    localStorage.setItem("d4rk-blog-theme", next ? "light" : "dark");
-  };
 
   const toggleBackdrop = () => {
     const next = !backdrop;
@@ -30,7 +24,7 @@ export default function BlogShell({ children }: { children: ReactNode }) {
 
   const shellClass = `blog-root min-h-screen text-foreground${
     backdrop ? "" : " bg-background"
-  }${mounted && light && !backdrop ? " blog-light" : ""}`;
+  }`;
 
   return (
     <div className={shellClass}>
@@ -42,12 +36,12 @@ export default function BlogShell({ children }: { children: ReactNode }) {
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
-              aria-pressed={mounted && light}
+              aria-pressed={theme === "light"}
               aria-label="Toggle blog color mode"
               onClick={toggle}
               className="border border-line px-3 py-1 font-mono text-xs uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent"
             >
-              {mounted && light ? "mode: light" : "mode: dark"}
+              mode: {theme}
             </button>
             <button
               type="button"

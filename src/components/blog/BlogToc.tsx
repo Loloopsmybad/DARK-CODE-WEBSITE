@@ -67,7 +67,7 @@ export default function BlogToc({ sections }: { sections: LogSection[] }) {
   return (
     <nav
       aria-label="Table of contents"
-      className="hidden w-64 shrink-0 self-start lg:block"
+      className="sticky top-6 hidden w-64 shrink-0 self-start lg:block"
     >
       <p className="mb-4 border-b border-line pb-2 font-mono text-xs font-bold uppercase tracking-widest text-muted">
         Table of Contents

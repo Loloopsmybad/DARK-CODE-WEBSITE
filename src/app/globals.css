@@ -10,6 +10,16 @@
   --accent: #1fc95d;
 }
 
+.light-mode {
+  --background: #e6e6e2;
+  --foreground: #171717;
+  --panel: #f4f4f0;
+  --stage: #e6e6e2;
+  --line: rgba(23, 23, 23, 0.18);
+  --muted: #525252;
+  --accent: #0f9d45;
+}
+
 .blog-light {
   --background: #e6e6e2;
   --foreground: #171717;

@@ -149,7 +149,7 @@ export default function SwarmSection() {
                 <span className={op.tagClass}>{op.tag}</span>
               </div>
               <div
-                className={`text-center font-mono text-3xl text-line transition-all duration-200 group-hover:scale-110 sm:text-4xl ${op.artClass}`}
+                className={`text-center font-mono text-2xl text-line transition-all duration-200 group-hover:scale-110 sm:text-3xl ${op.artClass}`}
               >
                 {op.art}
               </div>
@@ -157,19 +157,19 @@ export default function SwarmSection() {
                 {op.status}
               </div>
             </div>
-            <div className="flex flex-grow flex-col justify-between bg-background p-6 transition-colors group-hover:bg-panel">
+            <div className="flex flex-grow flex-col justify-between bg-background p-4 transition-colors group-hover:bg-panel sm:p-5">
               <div>
-                <h3 className="font-mono text-lg font-bold tracking-wider text-foreground">
+                <h3 className="font-mono text-base font-bold tracking-wider text-foreground">
                   {op.name}
                 </h3>
-                <div className="mb-2 mt-1 font-mono text-xs font-bold uppercase tracking-wider text-accent">
+                <div className="mb-2 mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-accent">
                   {op.role}
                 </div>
-                <p className="font-mono text-xs leading-relaxed text-muted">
+                <p className="font-mono text-[10px] leading-relaxed text-muted sm:text-xs">
                   {op.bio}
                 </p>
               </div>
-              <div className="mt-4 flex justify-between border-t border-line pt-3 font-mono text-[10px] text-muted">
+              <div className="mt-4 flex justify-between border-t border-line pt-3 font-mono text-[9px] text-muted">
                 <span>PBN: {op.pbn}</span>
                 <span className="text-foreground/70">{op.dept}</span>
               </div>

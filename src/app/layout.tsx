@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import PageTransition from "@/components/PageTransition";
 import WaspCursor from "@/components/WaspCursor";
 import CursorProvider from "@/components/CursorProvider";
+import SiteThemeProvider from "@/components/SiteThemeProvider";
 import SpecimenWidget from "@/components/SpecimenWidget";
 import AsciiBackdrop from "@/components/AsciiBackdrop";
 import "./globals.css";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <CursorProvider>
+          <SiteThemeProvider>
           <WaspCursor />
           <AsciiBackdrop />
           <div className="flex flex-1 flex-col">
@@ -45,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
           <SpecimenWidget />
+          </SiteThemeProvider>
         </CursorProvider>
       </body>
     </html>
