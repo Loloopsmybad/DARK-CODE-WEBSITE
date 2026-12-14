@@ -30,7 +30,8 @@ function initialState(light: boolean): FxState {
   const s = {} as FxState;
   for (const k of FX_ORDER) s[k] = { on: false, val: FX_DEFAULTS[k] };
   if (light) {
-    s.vignette = { on: true, val: 50 };
+    s.vignette = { on: true, val: 25 };
+    s.charbloom = { on: true, val: 5 };
     s.chromatic = { on: true, val: 20 };
     s.glitch = { on: true, val: 20 };
     s.filmdust = { on: true, val: 15 };
