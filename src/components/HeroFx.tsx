@@ -26,16 +26,23 @@ const PROMPT = "root@d4rkc0de:~#";
 const HEAD_1 = "a single vulnerability";
 const HEAD_2 = "is all it takes.";
 
-function initialState(): FxState {
+function initialState(light: boolean): FxState {
   const s = {} as FxState;
   for (const k of FX_ORDER) s[k] = { on: false, val: FX_DEFAULTS[k] };
-  s.scanlines.on = true;
-  s.bloom.on = true;
-  s.charbloom.on = true;
-  s.filmgrain.on = true;
-  s.glitch.on = true;
-  s.rgbsplit.on = true;
-  s.filmdust.on = true;
+  if (light) {
+    s.vignette = { on: true, val: 90 };
+    s.chromatic = { on: true, val: 20 };
+    s.glitch = { on: true, val: 20 };
+    s.filmdust = { on: true, val: 15 };
+  } else {
+    s.scanlines.on = true;
+    s.bloom.on = true;
+    s.charbloom.on = true;
+    s.filmgrain.on = true;
+    s.glitch.on = true;
+    s.rgbsplit.on = true;
+    s.filmdust.on = true;
+  }
   return s;
 }
 
@@ -110,12 +117,15 @@ function buildSource(
 }
 
 export default function HeroFx() {
-  const [state, setState] = useState<FxState>(initialState);
+  const [darkFx, setDarkFx] = useState<FxState>(() => initialState(false));
+  const [lightFx, setLightFx] = useState<FxState>(() => initialState(true));
   const [asciiOn, setAsciiOn] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const { enabled: cursorOn, setEnabled: setCursorOn } = useCursor();
   const { theme } = useSiteTheme();
   const light = theme === "light";
+  const state = light ? lightFx : darkFx;
+  const setState = light ? setLightFx : setDarkFx;
   const stateRef = useRef<FxState>(state);
   const asciiRef = useRef(asciiOn);
   const boxRef = useRef<HTMLDivElement>(null);
