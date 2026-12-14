@@ -10,7 +10,12 @@ export default function PageTransition({
   const pathname = usePathname();
 
   return (
-    <div key={pathname} className="page-enter flex flex-1 flex-col">
+    <div
+      key={pathname}
+      className={`page-enter flex flex-1 flex-col ${
+        pathname === "/" ? "" : "pt-20"
+      }`}
+    >
       {children}
     </div>
   );

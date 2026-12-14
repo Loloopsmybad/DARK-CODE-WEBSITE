@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSiteTheme } from "@/components/SiteThemeProvider";
@@ -27,12 +27,45 @@ const SECTIONS = [
 export default function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const isHome = pathname === "/";
   const { theme, toggle } = useSiteTheme();
 
+  useEffect(() => {
+    let last = window.scrollY;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const delta = y - last;
+      if (y > 80 && delta > 6) setHidden(true);
+      else if (delta < -4) setHidden(false);
+      last = y;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      setHidden(false);
+      setMenuOpen(false);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
+
   return (
-    <header className="relative z-40">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background/80 to-transparent" />
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-out ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <div
         className={`relative mx-auto flex w-full items-center justify-between gap-4 px-6 py-4 sm:gap-6 sm:px-10 ${
           isHome ? "max-w-[100vw]" : "max-w-5xl"
@@ -45,12 +78,12 @@ export default function SiteHeader() {
           d4rkc0de
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-line bg-background/30 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl md:flex">
+        <nav className="hidden shrink-0 items-center gap-1 rounded-full border border-line bg-background/30 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className="rounded-full px-4 py-2 font-mono text-xs text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-accent lg:px-5 lg:text-sm"
+              className="whitespace-nowrap rounded-full px-3 py-2 font-mono text-xs text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-accent lg:px-4 lg:text-sm"
             >
               {link.label}
             </Link>
@@ -101,33 +134,35 @@ export default function SiteHeader() {
             onClick={() => setMenuOpen(false)}
             className="fixed inset-0 z-30"
           />
-          <div className="absolute left-0 top-full w-full border-b border-line bg-panel shadow-2xl sm:left-auto sm:right-10 sm:w-80 sm:border-l">
-          <div className="flex items-center justify-between border-b border-line bg-panel/60 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted">
-            <span>{"// SYSTEM SECTIONS"}</span>
-            <span className="text-accent">[INDEX LOCKED]</span>
+          <div className="absolute left-4 right-4 top-full overflow-hidden rounded-2xl border border-line bg-background/50 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:left-auto sm:right-10 sm:w-80">
+            <div className="flex items-center justify-between rounded-xl bg-foreground/5 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted">
+              <span>{"// SYSTEM SECTIONS"}</span>
+              <span className="text-accent">[INDEX LOCKED]</span>
+            </div>
+            <div className="mt-1 space-y-0.5">
+              {SECTIONS.map((section) => (
+                <Link
+                  key={section.num}
+                  href={section.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-4 py-3 font-mono text-sm font-bold uppercase tracking-widest text-foreground transition-colors hover:bg-foreground/10 hover:text-accent"
+                >
+                  <span className="text-xs text-accent">{section.num}</span>
+                  <span>{section.label}</span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-1 p-1">
+              <Link
+                href="/#join"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-90"
+              >
+                <span>JOIN NODE TRANSMISSION</span>
+                <span>&gt;&gt;</span>
+              </Link>
+            </div>
           </div>
-          {SECTIONS.map((section) => (
-            <Link
-              key={section.num}
-              href={section.href}
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-between border-b border-line px-4 py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-foreground transition-colors hover:bg-accent hover:text-black"
-            >
-              <span className="text-xs text-accent">{section.num}</span>
-              <span>{section.label}</span>
-            </Link>
-          ))}
-          <div className="bg-panel/40 p-4">
-            <Link
-              href="/#join"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-center gap-2 bg-accent px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black transition-opacity hover:opacity-90"
-            >
-              <span>JOIN NODE TRANSMISSION</span>
-              <span>&gt;&gt;</span>
-            </Link>
-          </div>
-        </div>
         </>
       )}
     </header>

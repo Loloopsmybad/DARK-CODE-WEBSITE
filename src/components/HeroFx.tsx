@@ -16,6 +16,7 @@ import {
   type FxState,
 } from "@/lib/postfx";
 import { useCursor } from "@/components/CursorProvider";
+import { useSiteTheme } from "@/components/SiteThemeProvider";
 
 const RAMP = " .:-=+*#%@";
 const ACCENT = "31,201,93";
@@ -38,8 +39,13 @@ function initialState(): FxState {
   return s;
 }
 
-function paintText(c: CanvasRenderingContext2D, w: number, h: number) {
-  c.fillStyle = "#000";
+function paintText(
+  c: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  light: boolean,
+) {
+  c.fillStyle = light ? "#e6e6e2" : "#000";
   c.fillRect(0, 0, w, h);
   c.textAlign = "center";
   c.textBaseline = "middle";
@@ -51,11 +57,11 @@ function paintText(c: CanvasRenderingContext2D, w: number, h: number) {
   const cy = h * 0.5;
   const gap = headSize * 1.28;
 
-  c.fillStyle = `rgb(${ACCENT})`;
+  c.fillStyle = `rgb(${light ? "15,157,69" : ACCENT})`;
   c.font = `500 ${promptSize}px monospace`;
   c.fillText(PROMPT, cx, cy - gap - promptSize * 0.75);
 
-  c.fillStyle = "#fafafa";
+  c.fillStyle = light ? "#171717" : "#fafafa";
   c.font = `800 ${headSize}px monospace`;
   c.fillText(HEAD_1, cx, cy - gap * 0.45);
   c.fillText(HEAD_2, cx, cy + gap * 0.45);
@@ -68,6 +74,7 @@ function buildSource(
   cellH: number,
   cols: number,
   rows: number,
+  light: boolean,
 ): Float32Array {
   const off = document.createElement("canvas");
   off.width = w;
@@ -76,7 +83,7 @@ function buildSource(
   const out = new Float32Array(cols * rows);
   if (!c) return out;
 
-  paintText(c, w, h);
+  paintText(c, w, h, light);
 
   const img = c.getImageData(0, 0, w, h).data;
 
@@ -107,6 +114,8 @@ export default function HeroFx() {
   const [asciiOn, setAsciiOn] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const { enabled: cursorOn, setEnabled: setCursorOn } = useCursor();
+  const { theme } = useSiteTheme();
+  const light = theme === "light";
   const stateRef = useRef<FxState>(state);
   const asciiRef = useRef(asciiOn);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -178,7 +187,7 @@ export default function HeroFx() {
         cellH = Math.max(6, Math.round(10 * scale));
         cols = Math.ceil(tw / cellW);
         rows = Math.ceil(th / cellH);
-        src = buildSource(tw, th, cellW, cellH, cols, rows);
+        src = buildSource(tw, th, cellW, cellH, cols, rows, light);
         dirty = true;
       }
       return true;
@@ -188,13 +197,13 @@ export default function HeroFx() {
       if (asciiRef.current) {
         drawAscii(t);
       } else {
-        paintText(actx, cw, ch);
+        paintText(actx, cw, ch, light);
       }
     }
 
     function drawAscii(t: number) {
       if (!src) return;
-      actx.fillStyle = "#000";
+      actx.fillStyle = light ? "#e6e6e2" : "#000";
       actx.fillRect(0, 0, cw, ch);
       actx.font = `${cellH}px monospace`;
       actx.textAlign = "left";
@@ -215,7 +224,9 @@ export default function HeroFx() {
           if (glyph === " ") continue;
           const a = (0.3 + 0.7 * lum).toFixed(3);
           actx.fillStyle =
-            lum > 0.92 ? `rgba(${HOT},${a})` : `rgba(${ACCENT},${a})`;
+            lum > 0.92
+              ? `rgba(${light ? "23,23,23" : HOT},${a})`
+              : `rgba(${light ? "15,157,69" : ACCENT},${a})`;
           actx.fillText(glyph, rx * cellW, y);
         }
       }
@@ -279,7 +290,7 @@ export default function HeroFx() {
       ro.disconnect();
       io.disconnect();
     };
-  }, []);
+  }, [light]);
 
   const toggle = (k: FxKey) =>
     setState((s) => ({ ...s, [k]: { ...s[k], on: !s[k].on } }));

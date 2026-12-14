@@ -2,12 +2,12 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 
-const PING_FRAMES = [
-  ["       +       ", "       |       ", "      /|\\      ", "     /_|_\\     "],
-  ["     .---.     ", "     ( + )     ", "       |       ", "      /|\\      ", "     /_|_\\     "],
-  ["   .-------.   ", "  (     +     ) ", "       |       ", "      /|\\      ", "     /_|_\\     "],
-  [" .-----------. ", "(      +      )", "       |       ", "      /|\\      ", "     /_|_\\     "],
-  ["  .   .   .    ", "       +       ", "       |       ", "      /|\\      ", "     /_|_\\     "],
+const SIGNAL_FRAMES = [
+  ["        .         ", "       (+)        ", "       /|\\        ", "      /_|_\\       "],
+  ["     .-----.      ", "    (   +   )     ", "       /|\\        ", "      /_|_\\       "],
+  ["   .---------.    ", "  (     +     )   ", "       /|\\        ", "      /_|_\\       "],
+  [" .-------------.  ", " (      +      )  ", "       /|\\        ", "      /_|_\\       "],
+  ["  .   .   .       ", "       (+)        ", "       /|\\        ", "      /_|_\\       "],
 ].map((lines) => lines.join("\n"));
 
 export default function ContactSection() {
@@ -19,7 +19,7 @@ export default function ContactSection() {
 
   useEffect(() => {
     const id = window.setInterval(
-      () => setFrame((f) => (f + 1) % PING_FRAMES.length),
+      () => setFrame((f) => (f + 1) % SIGNAL_FRAMES.length),
       400,
     );
     return () => window.clearInterval(id);
@@ -177,7 +177,7 @@ export default function ContactSection() {
 
           <div className="mt-12 flex flex-grow items-end justify-center lg:justify-start">
             <pre className="w-full select-none whitespace-pre text-center font-mono text-sm font-bold leading-tight text-accent [text-shadow:0_0_4px_rgba(31,201,93,0.4)]">
-              {PING_FRAMES[frame]}
+              {SIGNAL_FRAMES[frame]}
             </pre>
           </div>
         </div>
