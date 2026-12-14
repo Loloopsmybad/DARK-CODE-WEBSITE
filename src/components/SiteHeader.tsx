@@ -24,6 +24,9 @@ const SECTIONS = [
   { num: "@", label: "ESTABLISH CONNECTION", href: "/contact" },
 ];
 
+const GLASS_PILL =
+  "border border-line bg-foreground/10 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl";
+
 export default function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -78,16 +81,26 @@ export default function SiteHeader() {
           d4rkc0de
         </Link>
 
-        <nav className="hidden shrink-0 items-center gap-1 rounded-full border border-line bg-background/30 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="whitespace-nowrap rounded-full px-3 py-2 font-mono text-xs text-foreground/85 transition-colors hover:bg-foreground/10 hover:text-accent lg:px-4 lg:text-sm"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className={`hidden shrink-0 items-center gap-1 rounded-full p-1.5 md:flex ${GLASS_PILL}`}>
+          {NAV_LINKS.map((link) => {
+            const active = link.href.startsWith("/#")
+              ? isHome
+              : pathname === link.href ||
+                (link.href === "/blog" && pathname.startsWith("/blog/"));
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={`whitespace-nowrap rounded-full px-3 py-2 font-mono text-xs transition-colors lg:px-4 lg:text-sm ${
+                  active
+                    ? "bg-accent/20 text-accent"
+                    : "text-foreground/85 hover:bg-foreground/10 hover:text-accent"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -96,7 +109,7 @@ export default function SiteHeader() {
             aria-pressed={theme === "light"}
             aria-label="Toggle site color mode"
             onClick={toggle}
-            className="rounded-full border border-line bg-background/30 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-foreground backdrop-blur-xl transition-colors hover:border-accent hover:text-accent sm:px-4 sm:text-xs"
+            className={`rounded-full px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent sm:px-4 sm:text-xs ${GLASS_PILL}`}
           >
             mode: {theme}
           </button>
@@ -105,7 +118,7 @@ export default function SiteHeader() {
             aria-expanded={menuOpen}
             aria-label="Toggle section index"
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-line bg-background/30 backdrop-blur-xl transition-colors hover:border-accent"
+            className={`flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full transition-colors hover:border-accent ${GLASS_PILL}`}
           >
             <span
               className={`block h-0.5 w-5 bg-foreground transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`}
@@ -119,7 +132,7 @@ export default function SiteHeader() {
           </button>
           <Link
             href="/contact"
-            className="hidden items-center gap-2 rounded-full border border-line bg-foreground/10 px-5 py-2 font-mono text-xs text-foreground backdrop-blur-xl transition-colors hover:border-accent hover:bg-accent hover:text-black sm:inline-flex sm:text-sm"
+            className={`hidden items-center gap-2 rounded-full px-5 py-2 font-mono text-xs text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-black sm:inline-flex sm:text-sm ${GLASS_PILL}`}
           >
             <span>contact us</span>
             <span aria-hidden="true">&rarr;</span>

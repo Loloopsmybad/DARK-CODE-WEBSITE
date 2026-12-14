@@ -30,7 +30,7 @@ function initialState(light: boolean): FxState {
   const s = {} as FxState;
   for (const k of FX_ORDER) s[k] = { on: false, val: FX_DEFAULTS[k] };
   if (light) {
-    s.vignette = { on: true, val: 90 };
+    s.vignette = { on: true, val: 50 };
     s.chromatic = { on: true, val: 20 };
     s.glitch = { on: true, val: 20 };
     s.filmdust = { on: true, val: 15 };
@@ -311,7 +311,7 @@ export default function HeroFx() {
     <section id="home">
       <div
         ref={boxRef}
-        className="relative min-h-[88vh] w-full overflow-hidden"
+        className="relative min-h-[100svh] w-full overflow-hidden"
       >
         <canvas
           ref={canvasRef}
