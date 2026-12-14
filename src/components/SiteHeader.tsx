@@ -77,8 +77,8 @@ export default function SiteHeader() {
       }`}
     >
       <div
-        className={`relative mx-auto grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-4 sm:gap-6 sm:px-10 ${
-          isHome ? "max-w-[100vw]" : "max-w-5xl"
+        className={`relative mx-auto grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 transition-[max-width,padding] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] sm:gap-6 sm:px-10 ${
+          isHome ? "max-w-[100vw] py-4" : "max-w-5xl py-3"
         }`}
       >
         <Link
