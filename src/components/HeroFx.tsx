@@ -281,7 +281,7 @@ export default function HeroFx() {
         mask.height = ch;
       }
       maskCtx.clearRect(0, 0, cw, ch);
-      maskCtx.filter = "blur(4px)";
+      maskCtx.filter = "blur(1px)";
       maskCtx.drawImage(ascii, 0, 0, cw, ch);
       maskCtx.filter = "none";
       ctx.save();
